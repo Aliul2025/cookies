@@ -6,11 +6,22 @@ import LoginScreen from './components/LoginScreen';
 import HomeScreen from './components/HomeScreen';
 import AuctionDetailScreen from './components/AuctionDetailScreen';
 
+import GrocerySplashScreen from './components/grocery/GrocerySplashScreen';
+import GroceryLayout from './components/grocery/GroceryLayout';
+import Dashboard from './components/grocery/Dashboard';
+
 function App() {
   return (
     <Router>
       <Routes>
-        <Route path="/" element={<SplashScreen />} />
+        {/* Grocery App Routes (New) */}
+        <Route path="/" element={<GrocerySplashScreen />} />
+        <Route path="/grocery" element={<GroceryLayout />}>
+          <Route path="dashboard" element={<Dashboard />} />
+        </Route>
+
+        {/* Legacy Routes */}
+        <Route path="/legacy/splash" element={<SplashScreen />} />
         <Route path="/login" element={<LoginScreen />} />
         <Route path="/home" element={<AppShell><HomeScreen /></AppShell>} />
         <Route path="/auction/:id" element={<AppShell><AuctionDetailScreen /></AppShell>} />

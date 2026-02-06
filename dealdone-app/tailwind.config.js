@@ -8,10 +8,11 @@ export default {
   theme: {
     extend: {
         colors: {
-            "primary": "#135bec",
+            "primary": "#2463eb",
             "background-light": "#f6f6f8",
-            "background-dark": "#101622",
+            "background-dark": "#111621",
             "card-dark": "#121214",
+            "gold": "#C9A24D",
             "secondary-text": "#8E8E93",
             "gold-accent": "#FFD700",
             "gold-dim": "#C5A000",
@@ -21,13 +22,13 @@ export default {
             "accent-gold-dim": "#8A7E55",
         },
         fontFamily: {
-            "display": ["Spline Sans", "sans-serif", "Manrope", "sans-serif"],
+            "display": ["Inter", "sans-serif"],
             "body": ["Noto Sans", "sans-serif"],
         },
         borderRadius: {
-            "DEFAULT": "1rem",
-            "lg": "2rem",
-            "xl": "3rem",
+            "DEFAULT": "0.5rem",
+            "lg": "1rem",
+            "xl": "1.5rem",
             "2xl": "1.5rem",
             "card": "22px",
             "full": "9999px",
