@@ -1,3 +1,60 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+
+@variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-primary: #6366F1;
+  --color-background-light: #f6f6f8;
+  --color-background-dark: #0B0F14;
+  --color-form-card: #111A22;
+  --color-border-dark: #1C2A38;
+  --color-text-primary: #F2F5F7;
+  --color-text-secondary: #9AA4AF;
+  --color-surface: #111A22;
+  --color-border-color: #1C2A38;
+
+  --font-display: Inter, sans-serif;
+
+  --radius-logo: 20px;
+}
+
+@layer utilities {
+  .vignette {
+    background: radial-gradient(circle, transparent 40%, rgba(0,0,0,0.6) 100%);
+  }
+  .particles {
+    background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+  .glass-container {
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    background: rgba(17, 26, 34, 0.6);
+    border: 1px solid #1C2A38;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+  }
+  .form-input-custom {
+    background-color: #111A22;
+    border: 1px solid #1C2A38;
+    color: #F2F5F7;
+  }
+  .form-input-custom:focus {
+    border-color: #6366F1;
+    --tw-ring-color: #6366F1;
+    --tw-ring-offset-width: 0px;
+    --tw-ring-offset-color: #fff;
+    box-shadow: 0 0 0 1px #6366F1;
+  }
+}
+
+/* Force dark mode styles by default if class strategy fails */
+:root {
+  color-scheme: dark;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--color-background-dark);
+  color: var(--color-text-primary);
+  min-height: max(884px, 100dvh);
+}
